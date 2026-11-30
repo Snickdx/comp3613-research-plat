@@ -97,7 +97,6 @@ def add_publication(
             if session.get(Author, aid) is None:
                 return {"ok": False, "error": f"author {aid} not found"}
 
-        # DEFECT-ish soft: duplicate title+year allowed (acceptance wants reject/flag)
         pub = Publication(title=title, year=year, venue=venue or "")
         session.add(pub)
         session.commit()
@@ -147,7 +146,6 @@ def publication_tree(
 ) -> dict[str, Any]:
     if not _require_admin(actor_id):
         return {"ok": False, "error": "admin only"}
-    # Pass through None so the flawed tree module mis-defaults (starter defect).
     if max_depth is None:
         return build_publication_tree(author_id, max_depth=None)
     return build_publication_tree(author_id, max_depth=max_depth)
